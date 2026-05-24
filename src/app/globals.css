@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #F5F3FF;
+  --color-accent: #7C3AED;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  font-family: "Noto Sans JP", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Safe area support for iOS PWA */
+body {
+  padding-bottom: env(safe-area-inset-bottom);
+}

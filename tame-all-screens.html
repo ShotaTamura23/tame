@@ -1,0 +1,2793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tame App – 全11画面</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --pink: #EC4899;
+    --pink-light: #F9A8D4;
+    --grad: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+    --grad-soft: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 100%);
+    --bg: #F8F7FF;
+    --white: #FFFFFF;
+    --text: #1E1B4B;
+    --text-sub: #6B7280;
+    --border: #EDE9FE;
+    --tag-bg: #EDE9FE;
+    --tag-color: #7C3AED;
+    --tag-pink-bg: #FCE7F3;
+    --tag-pink: #DB2777;
+    --tag-green-bg: #ECFDF5;
+    --tag-green: #059669;
+    --yellow: #F59E0B;
+    --radius: 18px;
+    --phone-w: 320px;
+    --phone-h: 640px;
+  }
+
+  body {
+    background: #F0EEFF;
+    font-family: 'Noto Sans JP', 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+  }
+
+  h1.page-title {
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 28px;
+    color: var(--purple);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .page-sub {
+    text-align: center;
+    color: var(--text-sub);
+    font-size: 13px;
+    margin-bottom: 44px;
+  }
+
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .screen-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--purple);
+    background: white;
+    border-radius: 99px;
+    padding: 4px 16px;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.12);
+  }
+
+  /* Phone shell */
+  .phone {
+    width: var(--phone-w);
+    height: var(--phone-h);
+    background: var(--white);
+    border-radius: 38px;
+    box-shadow:
+      0 0 0 2px #E5E1FF,
+      0 20px 60px rgba(124,58,237,0.18),
+      0 4px 16px rgba(0,0,0,0.08);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .status-bar.white { color: #fff; }
+  .status-icons { display: flex; gap: 4px; align-items: center; }
+  .status-icons svg { width: 14px; height: 14px; }
+
+  /* ========== SCREEN 1: LOGIN ========== */
+  .screen-login {
+    flex: 1;
+    background: var(--white);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .login-top-blob {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 200px;
+    height: 200px;
+    background: var(--grad-soft);
+    border-radius: 50%;
+    opacity: 0.8;
+  }
+  .login-decor {
+    position: absolute;
+    pointer-events: none;
+  }
+  .login-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    position: relative;
+    z-index: 1;
+  }
+  .login-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+    background: var(--grad);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-mark svg { width: 22px; height: 22px; fill: white; }
+  .logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 34px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -1px;
+  }
+  .login-tagline {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .login-wave {
+    width: 100%;
+    margin: 0 0 28px;
+  }
+  .login-btn {
+    width: 100%;
+    height: 52px;
+    border-radius: 99px;
+    background: var(--white);
+    border: 1.5px solid #E5E1FF;
+    box-shadow: 0 2px 12px rgba(124,58,237,0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .login-btn:hover { box-shadow: 0 4px 20px rgba(124,58,237,0.18); }
+  .login-btn svg { width: 20px; height: 20px; }
+  .login-footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-sub);
+    margin-top: 20px;
+  }
+  .login-footer a { color: var(--purple); text-decoration: none; }
+
+  /* Star/shape decorations */
+  .star { position: absolute; pointer-events: none; }
+
+  /* ========== SCREEN 2: HOME ========== */
+  .screen-home {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .home-header {
+    background: var(--white);
+    padding: 12px 18px 0;
+    flex-shrink: 0;
+  }
+  .home-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .home-logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 24px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .home-add-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(124,58,237,0.3);
+  }
+  .home-add-btn svg { width: 18px; height: 18px; stroke: white; }
+  .unread-badge {
+    display: inline-flex;
+    align-items: center;
+    background: #FEE2E2;
+    color: #DC2626;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 2px 10px;
+    margin-bottom: 10px;
+  }
+  .search-box {
+    background: var(--bg);
+    border-radius: 12px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #9CA3AF;
+  }
+  .search-box svg { width: 14px; height: 14px; stroke: #9CA3AF; }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .filter-tabs::-webkit-scrollbar { display: none; }
+  .ftab {
+    flex-shrink: 0;
+    height: 28px;
+    border-radius: 99px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .ftab.active { background: var(--grad); color: white; }
+  .ftab.inactive { background: var(--border); color: var(--text-sub); }
+
+  .home-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+  .home-list::-webkit-scrollbar { display: none; }
+
+  .post-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+  .post-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    background: #000;
+  }
+  .post-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .post-body { flex: 1; min-width: 0; }
+  .post-text {
+    font-size: 12px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 4px; }
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 1px 8px;
+  }
+  .tag-purple { background: var(--tag-bg); color: var(--tag-color); }
+  .tag-pink { background: var(--tag-pink-bg); color: var(--tag-pink); }
+  .tag-green { background: var(--tag-green-bg); color: var(--tag-green); }
+  .post-time { font-size: 10px; color: #9CA3AF; }
+  .unread-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--purple); flex-shrink: 0; margin-top: 4px; }
+
+  /* Bottom nav */
+  .bottom-nav {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    padding-bottom: 4px;
+  }
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #9CA3AF;
+    cursor: pointer;
+  }
+  .nav-item.active { color: var(--purple); }
+  .nav-item svg { width: 20px; height: 20px; }
+
+  /* ========== SCREEN 3: MODAL ========== */
+  .screen-modal {
+    flex: 1;
+    background: rgba(124,58,237,0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+    position: relative;
+  }
+  .modal-bg-blur {
+    position: absolute;
+    inset: 0;
+    background: rgba(124,58,237,0.06);
+  }
+  .modal-sheet {
+    width: 100%;
+    background: var(--white);
+    border-radius: 24px 24px 0 0;
+    padding: 16px 20px 24px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 -4px 32px rgba(124,58,237,0.12);
+  }
+  .modal-drag { width: 36px; height: 4px; background: #E5E7EB; border-radius: 99px; margin: 0 auto 16px; }
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .modal-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .modal-title .sparkle { font-size: 16px; }
+  .modal-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #F3F4F6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #9CA3AF;
+    cursor: pointer;
+  }
+  .modal-preview {
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: flex-start;
+  }
+  .modal-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    background: linear-gradient(135deg,#C4B5FD,#FCA5A5);
+    flex-shrink: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+  }
+  .modal-preview-text { font-size: 11px; color: var(--text); font-weight: 500; line-height: 1.4; }
+  .modal-preview-src { font-size: 10px; color: #9CA3AF; margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+
+  .modal-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .modal-tags-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .modal-tag-chip {
+    height: 28px;
+    border-radius: 99px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .modal-tag-chip.purple { background: var(--tag-bg); color: var(--purple); }
+  .modal-tag-chip.pink { background: var(--tag-pink-bg); color: var(--tag-pink); }
+  .modal-tag-chip.add { background: var(--border); color: var(--text-sub); }
+
+  .modal-memo-label { font-size: 11px; font-weight: 700; color: #9CA3AF; margin-bottom: 6px; }
+  .modal-memo-box {
+    width: 100%;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #9CA3AF;
+    min-height: 52px;
+    margin-bottom: 14px;
+    font-family: inherit;
+    resize: none;
+    outline: none;
+  }
+  .modal-save-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 99px;
+    background: var(--grad);
+    border: none;
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(124,58,237,0.3);
+    margin-bottom: 10px;
+  }
+  .modal-cancel {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9CA3AF;
+    cursor: pointer;
+  }
+
+  /* ========== SCREEN 4: DETAIL ========== */
+  .screen-detail {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .detail-header {
+    background: var(--white);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-back {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .detail-back svg { width: 16px; height: 16px; stroke: var(--purple); }
+  .detail-orig {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .detail-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    scrollbar-width: none;
+  }
+  .detail-body::-webkit-scrollbar { display: none; }
+  .detail-author {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .detail-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .detail-name { font-size: 13px; font-weight: 700; color: var(--text); }
+  .detail-handle { font-size: 11px; color: #9CA3AF; }
+  .detail-date { font-size: 11px; color: #9CA3AF; margin-left: auto; }
+  .verify { color: var(--purple); margin-left: 2px; }
+
+  .detail-text {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    font-weight: 400;
+  }
+  .detail-memo-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--purple-light);
+  }
+  .detail-memo-label { font-size: 10px; font-weight: 700; color: var(--purple); margin-bottom: 4px; }
+  .detail-memo-text { font-size: 12px; color: var(--text); }
+
+  .detail-tags-label { font-size: 11px; font-weight: 700; color: var(--purple); margin-bottom: 8px; }
+  .detail-tags-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .edit-icon { margin-left: auto; }
+  .edit-icon svg { width: 16px; height: 16px; stroke: #9CA3AF; }
+
+  .detail-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .action-btn {
+    flex: 1;
+    height: 42px;
+    border-radius: 99px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .action-btn.read { background: #EDE9FE; color: var(--purple); }
+  .action-btn.later { background: #FEF3C7; color: #B45309; }
+  .action-btn.del { background: #FEE2E2; color: #DC2626; }
+  .action-btn svg { width: 14px; height: 14px; }
+
+  /* ========== SCREEN 5: SETTINGS ========== */
+  .screen-settings {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .settings-header {
+    background: var(--white);
+    padding: 16px 18px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-title { font-size: 20px; font-weight: 800; color: var(--text); }
+  .theme-toggle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #FEF3C7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .settings-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scrollbar-width: none;
+  }
+  .settings-body::-webkit-scrollbar { display: none; }
+  .settings-section {
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px 8px;
+  }
+  .section-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .section-icon.purple { background: var(--tag-bg); }
+  .section-icon.blue { background: #EFF6FF; }
+  .section-icon.yellow { background: #FEF3C7; }
+  .section-icon.teal { background: #F0FDFA; }
+  .section-title { font-size: 13px; font-weight: 800; color: var(--text); }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+  }
+  .row-left { display: flex; align-items: center; gap: 8px; }
+  .row-icon { font-size: 16px; }
+  .row-label { font-size: 12px; font-weight: 600; color: var(--text); }
+  .row-sub { font-size: 10px; color: #9CA3AF; margin-top: 1px; }
+  .row-right { display: flex; align-items: center; gap: 6px; }
+  .row-value { font-size: 11px; color: #9CA3AF; }
+
+  /* Toggle */
+  .toggle {
+    width: 40px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--grad);
+    position: relative;
+    cursor: pointer;
+  }
+  .toggle::after {
+    content: '';
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .toggle.off { background: #E5E7EB; }
+  .toggle.off::after { left: 3px; right: auto; }
+
+  .chevron svg { width: 14px; height: 14px; stroke: #9CA3AF; }
+
+  .connected-badge {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    color: #059669;
+    font-weight: 600;
+  }
+  .connected-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; }
+  .disconnected { font-size: 11px; color: #9CA3AF; }
+
+  .upgrade-btn {
+    width: calc(100% - 28px);
+    height: 38px;
+    margin: 6px 14px 12px;
+    border-radius: 99px;
+    background: var(--grad);
+    border: none;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(124,58,237,0.3);
+  }
+
+  /* animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .screen-wrap { animation: fadeUp 0.5s ease both; }
+  .screen-wrap:nth-child(1) { animation-delay: 0.05s; }
+  .screen-wrap:nth-child(2) { animation-delay: 0.12s; }
+  .screen-wrap:nth-child(3) { animation-delay: 0.19s; }
+  .screen-wrap:nth-child(4) { animation-delay: 0.26s; }
+  .screen-wrap:nth-child(5) { animation-delay: 0.33s; }
+
+/* ── Additional screen styles ── */
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --purple-pale: #EDE9FE;
+    --pink: #EC4899;
+    --pink-pale: #FCE7F3;
+    --grad: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
+    --grad-soft: linear-gradient(135deg, #EDE9FE 0%, #FCE7F3 100%);
+    --bg: #F8F7FF;
+    --white: #FFFFFF;
+    --text: #1E1B4B;
+    --text-sub: #6B7280;
+    --border: #EDE9FE;
+    --red: #EF4444;
+    --red-pale: #FEE2E2;
+    --green: #10B981;
+    --yellow: #F59E0B;
+    --gold: #D97706;
+    --phone-w: 300px;
+    --phone-h: 620px;
+  }
+  body {
+    background: #F0EEFF;
+    font-family: 'Noto Sans JP', 'Nunito', sans-serif;
+    min-height: 100vh;
+    padding: 36px 20px 60px;
+  }
+  h1.page-title {
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 26px;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .page-sub { text-align: center; color: var(--text-sub); font-size: 12px; margin-bottom: 40px; }
+
+  /* Section headers */
+  .section-title {
+    text-align: center;
+    font-weight: 800;
+    font-size: 16px;
+    color: var(--text);
+    margin: 48px 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .section-title::before, .section-title::after {
+    content: '';
+    width: 48px; height: 2px;
+    background: var(--grad);
+    border-radius: 99px;
+    display: block;
+  }
+
+  .screens-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    justify-content: center;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .screen-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.5s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .screen-wrap:nth-child(1){animation-delay:.05s}
+  .screen-wrap:nth-child(2){animation-delay:.10s}
+  .screen-wrap:nth-child(3){animation-delay:.15s}
+  .screen-wrap:nth-child(4){animation-delay:.20s}
+  .screen-wrap:nth-child(5){animation-delay:.25s}
+
+  .screen-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--purple);
+    background: white;
+    border-radius: 99px;
+    padding: 3px 14px;
+    box-shadow: 0 2px 8px rgba(124,58,237,.12);
+  }
+
+  /* Phone shell */
+  .phone {
+    width: var(--phone-w);
+    height: var(--phone-h);
+    background: var(--white);
+    border-radius: 36px;
+    box-shadow: 0 0 0 2px #E5E1FF, 0 20px 56px rgba(124,58,237,.18), 0 4px 14px rgba(0,0,0,.08);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .status-bar.white-text { color: #fff; }
+  .sb-icons { display:flex; gap:4px; align-items:center; }
+  .sb-icons svg { width:13px; height:13px; }
+
+  /* ── SHARED COMPONENTS ── */
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 2px 9px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .tag-purple { background: var(--purple-pale); color: var(--purple); }
+  .tag-pink   { background: var(--pink-pale);   color: var(--pink); }
+  .tag-green  { background: #ECFDF5;             color: #059669; }
+  .tag-yellow { background: #FEF3C7;             color: var(--gold); }
+
+  .bottom-nav {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+  }
+  .nav-item {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 2px; font-size: 9px; font-weight: 600; color: #9CA3AF; cursor: pointer;
+  }
+  .nav-item.active { color: var(--purple); }
+  .nav-item svg { width:19px; height:19px; }
+
+  /* ════════════════════════════════════
+     A) ONBOARDING (3 slides)
+  ════════════════════════════════════ */
+  .onboard-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  .ob-skip-row {
+    display: flex;
+    justify-content: flex-end;
+    padding: 10px 16px 0;
+    flex-shrink: 0;
+  }
+  .ob-skip {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-sub);
+  }
+  .ob-illus {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  /* big decorative circle */
+  .ob-circle {
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: var(--grad-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .ob-icon-box {
+    width: 72px; height: 72px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 8px 24px rgba(124,58,237,.18);
+    position: absolute;
+  }
+  .ob-icon-box.center { background: white; width:80px; height:80px; font-size:42px; }
+  .ob-icon-box.tl { background: white; top:-20px; left:-28px; }
+  .ob-icon-box.tr { background: white; top:-20px; right:-28px; }
+  .ob-icon-box.bl { background: white; bottom:-20px; left:-28px; }
+  /* floating sparkles */
+  .ob-sparkle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 14px;
+  }
+  .ob-text {
+    padding: 0 24px 8px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .ob-heading {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .ob-body {
+    font-size: 12px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .ob-dots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 0;
+    flex-shrink: 0;
+  }
+  .ob-dot {
+    width: 6px; height: 6px;
+    border-radius: 99px;
+    background: var(--border);
+  }
+  .ob-dot.active {
+    width: 20px;
+    background: var(--grad);
+  }
+  .ob-btn-row {
+    padding: 8px 20px 20px;
+    flex-shrink: 0;
+  }
+  .ob-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 99px;
+    border: none;
+    background: var(--grad);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124,58,237,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ════════════════════════════════════
+     B) SEARCH (2 states)
+  ════════════════════════════════════ */
+  .search-screen {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .search-header {
+    background: var(--white);
+    padding: 12px 16px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .search-box {
+    height: 38px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 12px;
+    color: #9CA3AF;
+  }
+  .search-box.active { border-color: var(--purple); color: var(--text); }
+  .search-box svg { width:14px; height:14px; stroke:#9CA3AF; flex-shrink:0; }
+  .search-box.active svg { stroke: var(--purple); }
+  .search-clear {
+    margin-left: auto;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: #9CA3AF;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .search-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    scrollbar-width: none;
+  }
+  .search-body::-webkit-scrollbar { display: none; }
+  .search-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .tag-cloud { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .tag-cloud-item {
+    height: 28px;
+    border-radius: 99px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+  }
+  .search-result-count {
+    font-size: 12px;
+    color: var(--purple);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .s-post-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 11px;
+    display: flex;
+    gap: 9px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  }
+  .s-post-icon {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 900;
+    color: white;
+  }
+  .s-post-body { flex:1; min-width:0; }
+  .s-post-text {
+    font-size: 11px;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+  .s-post-text .highlight { color: var(--purple); font-weight: 800; }
+  .s-post-time { font-size: 10px; color: #9CA3AF; }
+
+  /* ════════════════════════════════════
+     C) EMPTY STATE
+  ════════════════════════════════════ */
+  .empty-screen {
+    flex: 1;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .empty-header {
+    background: var(--white);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .empty-logo {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .empty-add {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--grad);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(124,58,237,.3);
+  }
+  .empty-add svg { width:16px; height:16px; stroke:white; }
+  .empty-unread {
+    background: #FEE2E2;
+    color: #DC2626;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 2px 10px;
+    margin: 0 16px 8px;
+    display: inline-block;
+  }
+  .empty-search-box {
+    margin: 0 16px 8px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 12px;
+    font-size: 12px;
+    color: #9CA3AF;
+  }
+  .empty-search-box svg { width:13px; height:13px; stroke:#9CA3AF; }
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 16px 10px;
+    scrollbar-width: none;
+  }
+  .filter-tabs::-webkit-scrollbar { display:none; }
+  .ftab {
+    flex-shrink: 0;
+    height: 26px;
+    border-radius: 99px;
+    padding: 0 11px;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+  }
+  .ftab.active { background: var(--grad); color: white; }
+  .ftab.off { background: var(--border); color: var(--text-sub); }
+  .empty-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .empty-illus {
+    width: 120px; height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .empty-box-emoji { font-size: 72px; line-height: 1; }
+  .empty-sparkle { position:absolute; font-size:14px; }
+  .empty-heading {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .empty-sub {
+    font-size: 11px;
+    color: var(--text-sub);
+    text-align: center;
+    line-height: 1.6;
+  }
+  .empty-cta {
+    height: 40px;
+    border-radius: 99px;
+    border: 2px solid var(--purple);
+    background: transparent;
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ════════════════════════════════════
+     D) DELETE DIALOG
+  ════════════════════════════════════ */
+  .dialog-screen {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+  }
+  /* dimmed detail behind */
+  .dialog-bg-content {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    pointer-events: none;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dialog-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30,27,75,.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 10;
+  }
+  .dialog-card {
+    background: var(--white);
+    border-radius: 22px;
+    padding: 24px 20px;
+    width: 100%;
+    box-shadow: 0 16px 48px rgba(30,27,75,.25);
+  }
+  .dialog-icon-wrap {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--red-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .dialog-icon-wrap svg { width:28px; height:28px; stroke:var(--red); }
+  .dialog-heading {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .dialog-sub {
+    font-size: 12px;
+    color: var(--text-sub);
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .dialog-delete-btn {
+    width: 100%;
+    height: 46px;
+    border-radius: 99px;
+    border: none;
+    background: var(--red);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+    box-shadow: 0 4px 14px rgba(239,68,68,.3);
+  }
+  .dialog-cancel {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #9CA3AF;
+    cursor: pointer;
+  }
+  /* dimmed post cards for bg */
+  .dim-author { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .dim-avatar { width:32px; height:32px; border-radius:50%; background:#000; display:flex; align-items:center; justify-content:center; font-size:14px; color:white; font-weight:900; }
+  .dim-name { font-size:12px; font-weight:700; }
+  .dim-handle { font-size:10px; color:#9CA3AF; }
+  .dim-text { font-size:11px; color:var(--text); line-height:1.5; margin-bottom:10px; }
+  .dim-actions { display:flex; gap:6px; }
+  .dim-btn { flex:1; height:36px; border-radius:99px; border:none; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:3px; }
+  .dim-btn.read { background:#EDE9FE; color:var(--purple); }
+  .dim-btn.later { background:#FEF3C7; color:var(--gold); }
+  .dim-btn.del { background:#FEE2E2; color:var(--red); }
+
+  /* ════════════════════════════════════
+     E) PRO UPGRADE
+  ════════════════════════════════════ */
+  .pro-screen {
+    flex: 1;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .pro-header {
+    background: var(--white);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pro-back {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pro-back svg { width:14px; height:14px; stroke:var(--purple); }
+  .pro-header-title { font-size:16px; font-weight:800; color:var(--text); }
+  .pro-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    scrollbar-width: none;
+  }
+  .pro-body::-webkit-scrollbar { display:none; }
+  .pro-hero {
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .pro-emoji { font-size: 40px; margin-bottom: 6px; }
+  .pro-hero-title { font-size: 20px; font-weight: 900; color: var(--text); line-height:1.2; }
+  .pro-hero-sub { font-size: 12px; color: var(--text-sub); margin-top:4px; }
+
+  .plan-compare {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .plan-col {
+    flex: 1;
+    background: var(--white);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid transparent;
+  }
+  .plan-col.highlight {
+    border-color: var(--purple);
+    box-shadow: 0 4px 20px rgba(124,58,237,.15);
+  }
+  .plan-col-header {
+    padding: 10px 12px 8px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-name { font-size: 15px; font-weight: 800; color: var(--text); }
+  .plan-badge {
+    display: inline-block;
+    background: var(--grad);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    border-radius: 99px;
+    padding: 1px 7px;
+    margin-bottom: 2px;
+  }
+  .plan-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+  }
+  .plan-row:last-child { border-bottom: none; }
+  .plan-label { color: var(--text-sub); font-weight: 500; }
+  .plan-val { color: var(--text); font-weight: 700; }
+  .plan-val.purple { color: var(--purple); }
+  .plan-val.green { color: var(--green); }
+  .coming-soon {
+    font-size: 9px;
+    background: #FEF3C7;
+    color: var(--gold);
+    border-radius: 99px;
+    padding: 1px 6px;
+    font-weight: 700;
+  }
+
+  .pro-price {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .price-main { font-size: 32px; font-weight: 900; color: var(--purple); }
+  .price-period { font-size: 14px; color: var(--text-sub); }
+  .price-annual { font-size: 11px; color: #9CA3AF; margin-top:2px; }
+
+  .pro-upgrade-btn {
+    width: 100%;
+    height: 48px;
+    border-radius: 99px;
+    border: none;
+    background: var(--grad);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(124,58,237,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .pro-skip {
+    text-align: center;
+    font-size: 12px;
+    color: #9CA3AF;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .pro-cancel-note { text-align:center; font-size:10px; color:#9CA3AF; }
+
+  /* ════════════════════════════════════
+     F) EMAIL HTML (600px wide)
+  ════════════════════════════════════ */
+  .email-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.5s ease 0.3s both;
+  }
+  .email-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--purple);
+    background: white;
+    border-radius: 99px;
+    padding: 3px 14px;
+    box-shadow: 0 2px 8px rgba(124,58,237,.12);
+  }
+  .email-frame {
+    width: 600px;
+    background: var(--white);
+    border-radius: 18px;
+    box-shadow: 0 8px 40px rgba(124,58,237,.15), 0 0 0 2px #E5E1FF;
+    overflow: hidden;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .email-top-bar {
+    background: var(--grad);
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .email-logo-wrap { display:flex; align-items:center; gap:8px; }
+  .email-logo-mark {
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,.25);
+    border-radius: 10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 18px;
+  }
+  .email-logo-text {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: white;
+  }
+  .email-width-note {
+    font-size: 11px;
+    color: rgba(255,255,255,.7);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 99px;
+    padding: 2px 10px;
+  }
+  .email-hero {
+    padding: 32px 32px 24px;
+    text-align: center;
+    border-bottom: 1px solid #F3F4F6;
+    position: relative;
+  }
+  .email-envelope {
+    font-size: 56px;
+    margin-bottom: 12px;
+    display: block;
+    position: relative;
+    z-index: 1;
+  }
+  .email-hero-sparkle {
+    position: absolute;
+    pointer-events: none;
+  }
+  .email-greeting {
+    font-size: 13px;
+    color: var(--text-sub);
+    margin-bottom: 6px;
+  }
+  .email-main-heading {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .email-sub {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.6;
+  }
+  .email-body { padding: 24px 32px; }
+  .email-section-heading {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--purple);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .email-section-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .email-post-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .email-post-icon {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900; color: white;
+  }
+  .email-post-content { flex:1; min-width:0; }
+  .email-post-text { font-size: 12px; color: var(--text); font-weight:500; line-height:1.4; margin-bottom:5px; }
+  .email-post-meta { display:flex; align-items:center; gap:6px; }
+  .email-post-time { font-size: 11px; color: #9CA3AF; }
+  .email-cta-wrap { text-align:center; padding: 8px 0 16px; }
+  .email-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    border-radius: 99px;
+    background: var(--grad);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    padding: 0 32px;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(124,58,237,.3);
+  }
+  .email-footer {
+    background: #F8F7FF;
+    padding: 16px 32px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+  }
+  .email-footer-links { display:flex; justify-content:center; gap:16px; margin-bottom:8px; }
+  .email-footer-links a { font-size:11px; color:var(--purple); text-decoration:none; }
+  .email-footer-copy { font-size:11px; color:#9CA3AF; }
+
+  /* responsive note for email */
+  .email-600-label {
+    background: var(--border);
+    color: var(--purple);
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 3px 10px;
+    margin-bottom: 6px;
+    align-self: flex-start;
+  }
+
+
+/* ════ UNIFIED OVERRIDES ════ */
+:root {
+  --phone-w: 286px;
+  --phone-h: 576px;
+}
+
+body {
+  padding: 44px 24px 100px;
+  background: #EBEBFF;
+}
+
+/* Top hero */
+.unified-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+.unified-logo-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.unified-logo-mark {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 6px 18px rgba(124,58,237,.3);
+}
+.unified-logo-text {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 40px;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -1.5px;
+}
+.unified-tagline {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 16px;
+}
+.badge-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.info-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: white;
+  border-radius: 99px;
+  padding: 7px 18px;
+  box-shadow: 0 3px 12px rgba(124,58,237,.12);
+  font-size: 13px;
+  font-weight: 700;
+  color: #7C3AED;
+}
+.info-badge.gray {
+  color: #6B7280;
+  font-weight: 500;
+}
+
+/* Chapter blocks */
+.chapter {
+  max-width: 1560px;
+  margin: 0 auto 64px;
+}
+.chapter-hd {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid rgba(124,58,237,.1);
+}
+.chapter-num {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7C3AED, #EC4899);
+  color: white;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 900;
+  font-size: 17px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(124,58,237,.3);
+}
+.chapter-title {
+  font-size: 19px;
+  font-weight: 800;
+  color: #1E1B4B;
+}
+.chapter-sub {
+  display: block;
+  font-size: 12px;
+  color: #9CA3AF;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* Screens rows */
+.screens-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+/* Sub-chapter separator */
+.sub-chapter-hd {
+  width: 100%;
+  margin: 28px 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sub-chapter-hd:first-child { margin-top: 0; }
+.sub-chapter-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #7C3AED;
+  background: #EDE9FE;
+  border-radius: 8px;
+  padding: 3px 12px;
+  white-space: nowrap;
+}
+.sub-chapter-hd::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #EDE9FE;
+}
+
+/* screen-wrap animations */
+.screen-wrap {
+  animation: fadeUp 0.5s ease both;
+}
+
+/* email outer */
+.email-outer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Sticky nav */
+.sticky-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(238,234,255,.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 24px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid rgba(124,58,237,.1);
+  margin: -44px -24px 44px;
+}
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav a {
+  flex-shrink: 0;
+  height: 30px;
+  border-radius: 99px;
+  padding: 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center; gap: 5px;
+  text-decoration: none;
+  background: white;
+  color: #6B7280;
+  box-shadow: 0 2px 6px rgba(0,0,0,.06);
+  transition: all 0.15s;
+}
+.sticky-nav a:hover {
+  color: #7C3AED;
+  box-shadow: 0 2px 10px rgba(124,58,237,.15);
+}
+</style>
+</head>
+<body>
+
+<!-- sticky nav -->
+<nav class="sticky-nav">
+  <a href="#core">① コア画面</a>
+  <a href="#onboard">A オンボード</a>
+  <a href="#search">B 検索</a>
+  <a href="#empty">C 空状態</a>
+  <a href="#delete">D 削除ダイアログ</a>
+  <a href="#pro">E Pro画面</a>
+  <a href="#email">F メール</a>
+</nav>
+
+<!-- ══ HEADER ══ -->
+<div class="unified-header">
+  <div class="unified-logo-row">
+    <div class="unified-logo-mark">🔖</div>
+    <span class="unified-logo-text">Tame</span>
+  </div>
+  <div class="unified-tagline">流れる投稿を、ちゃんと読む。</div>
+  <div class="badge-row">
+    <div class="info-badge">📱 全11画面 + メール</div>
+    <div class="info-badge gray">デザイン一覧 2026</div>
+  </div>
+</div>
+
+<!-- ══ CHAPTER 1: Core 5 screens ══ -->
+<div class="chapter" id="core">
+  <div class="chapter-hd">
+    <div class="chapter-num">①</div>
+    <div>
+      <span class="chapter-title">コア画面</span>
+      <span class="chapter-sub">ログイン · ホーム · 保存モーダル · 詳細閲覧 · 設定</span>
+    </div>
+  </div>
+  <div class="screens-row">
+    <div class="screen-wrap">
+    <div class="screen-label">① ログイン画面</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg>
+        </div>
+      </div>
+      <div class="screen-login">
+        <div class="login-top-blob"></div>
+
+        <!-- floating decorations -->
+        <div class="star" style="top:60px;left:28px;font-size:18px;">⭐</div>
+        <div class="star" style="top:90px;right:40px;font-size:22px;color:#A78BFA;">✦</div>
+        <div class="star" style="top:140px;left:50px;font-size:14px;color:#F9A8D4;">●</div>
+        <div class="star" style="top:48px;right:80px;font-size:12px;color:#FDE68A;">◆</div>
+        <div class="star" style="top:160px;right:24px;font-size:10px;color:#6EE7B7;">■</div>
+
+        <div class="login-main">
+          <div class="login-logo">
+            <div class="logo-mark">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14l-4-4-4 4V5h12v12l-4-4z"/></svg>
+            </div>
+            <span class="logo-text">Tame</span>
+          </div>
+          <div class="login-tagline">流れる投稿を、<br>ちゃんと読む。</div>
+
+          <!-- wave SVG -->
+          <svg class="login-wave" viewBox="0 0 320 100" fill="none">
+            <defs>
+              <linearGradient id="wg" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7C3AED"/>
+                <stop offset="100%" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 60 Q40 20 80 50 Q120 80 160 50 Q200 20 240 50 Q280 80 320 50 L320 100 L0 100 Z" fill="url(#wg)" opacity="0.15"/>
+            <path d="M0 70 Q40 30 80 60 Q120 90 160 60 Q200 30 240 60 Q280 90 320 60 L320 100 L0 100 Z" fill="url(#wg)" opacity="0.25"/>
+            <path d="M0 80 Q40 50 80 70 Q120 90 160 70 Q200 50 240 70 Q280 90 320 70 L320 100 L0 100 Z" fill="url(#wg)" opacity="0.9"/>
+          </svg>
+
+          <button class="login-btn">
+            <svg viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Googleでログイン
+          </button>
+
+          <div class="login-footer">
+            <a href="#">利用規約</a> ｜ <a href="#">プライバシーポリシー</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: HOME ===== -->
+  <div class="screen-wrap">
+    <div class="screen-label">② ホーム（保存リスト）</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg>
+        </div>
+      </div>
+      <div class="screen-home">
+        <div class="home-header">
+          <div class="home-top">
+            <span class="home-logo-text">Tame</span>
+            <div class="home-add-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+          <div><span class="unread-badge">未読 12件</span></div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+            保存した投稿を検索
+          </div>
+          <div class="filter-tabs">
+            <div class="ftab active">すべて</div>
+            <div class="ftab inactive">X</div>
+            <div class="ftab inactive">Instagram</div>
+            <div class="ftab inactive">Threads</div>
+            <div class="ftab inactive">未読</div>
+          </div>
+        </div>
+
+        <div class="home-list">
+          <div class="post-card">
+            <div class="post-icon" style="background:#000;">𝕏</div>
+            <div class="post-body">
+              <div class="post-text">AI検索時代におけるSEOは、単なるキーワード対策ではなく、構造化された情報設計が重要になる...</div>
+              <div class="post-tags">
+                <span class="tag tag-purple">AIO</span>
+                <span class="tag tag-purple">SEO</span>
+              </div>
+              <div class="post-time">2時間前</div>
+            </div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="post-card">
+            <div class="post-icon" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);">📷</div>
+            <div class="post-body">
+              <div class="post-text">余白をしっかり取ったUIは、情報量が少なくてもプロダクトの信頼感を高める...</div>
+              <div class="post-tags">
+                <span class="tag tag-pink">デザイン</span>
+              </div>
+              <div class="post-time">昨日</div>
+            </div>
+            <div class="unread-dot"></div>
+          </div>
+          <div class="post-card">
+            <div class="post-icon" style="background:#000;font-size:18px;color:white;">𝕋</div>
+            <div class="post-body">
+              <div class="post-text">小さな課題を解決するPWAは、初期開発コストを抑えながら検証しやすい...</div>
+              <div class="post-tags">
+                <span class="tag tag-green">MVP</span>
+                <span class="tag tag-green">PWA</span>
+              </div>
+              <div class="post-time">3日前</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            ホーム
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+            検索
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+            設定
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: MODAL ===== -->
+  <div class="screen-wrap">
+    <div class="screen-label">③ 保存モーダル</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg>
+        </div>
+      </div>
+      <div class="screen-modal">
+        <div class="modal-bg-blur"></div>
+        <!-- blurred background hint -->
+        <div style="position:absolute;top:20px;left:20px;right:20px;background:white;border-radius:16px;padding:12px;opacity:0.4;">
+          <div style="font-size:11px;color:#1E1B4B;font-weight:600;">余白をしっかり取ったUIは...</div>
+        </div>
+
+        <div class="modal-sheet">
+          <div class="modal-drag"></div>
+          <div class="modal-header">
+            <div class="modal-title">
+              <span class="sparkle">✦</span>
+              Tameに保存
+              <span class="sparkle">✦</span>
+            </div>
+            <div class="modal-close">✕</div>
+          </div>
+
+          <div class="modal-preview">
+            <div class="modal-thumb">🪴</div>
+            <div>
+              <div class="modal-preview-text">余白をしっかり取ったUIは、情報量が少なくてもプロダクトの信頼感を高める。特にモバイルではシンプルさが重要。</div>
+              <div class="modal-preview-src">
+                <span style="font-size:12px;">📷</span>
+                instagram.com
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-section-label">AIタグ（自動生成）</div>
+          <div class="modal-tags-row">
+            <div class="modal-tag-chip purple">マーケ</div>
+            <div class="modal-tag-chip pink">デザイン</div>
+            <div class="modal-tag-chip add">＋</div>
+          </div>
+
+          <div class="modal-memo-label">メモ（任意）</div>
+          <textarea class="modal-memo-box" placeholder="なぜ保存したか一言メモ（任意）"></textarea>
+
+          <button class="modal-save-btn">🔖 保存する</button>
+          <div class="modal-cancel">キャンセル</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: DETAIL ===== -->
+  <div class="screen-wrap">
+    <div class="screen-label">④ 詳細・閲覧画面</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg>
+        </div>
+      </div>
+      <div class="screen-detail">
+        <div class="detail-header">
+          <div class="detail-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="detail-orig">
+            元の投稿を見る
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="detail-body">
+          <div class="detail-author">
+            <div class="detail-avatar">𝕏</div>
+            <div>
+              <div class="detail-name">Tame Design <span class="verify">✓</span></div>
+              <div class="detail-handle">@tamedesign_jp</div>
+            </div>
+            <div class="detail-date">2026年5月23日 10:30</div>
+          </div>
+
+          <div class="detail-text">
+            AI検索時代におけるSEOは、単なるキーワード対策ではなく、構造化された情報設計が重要になる。<br><br>
+            ユーザーが求める答えを、AIが理解しやすい形で整理し、ページ内に明確な要約・根拠・独自情報を含めることが重要。
+          </div>
+
+          <div class="detail-memo-box">
+            <div class="detail-memo-label">保存時のメモ</div>
+            <div class="detail-memo-text">AIO ScoreのLP改善案として参考にする。</div>
+          </div>
+
+          <div class="detail-tags-label">AIタグ</div>
+          <div class="detail-tags-row">
+            <span class="tag tag-purple" style="font-size:11px;padding:3px 10px;">AIO</span>
+            <span class="tag tag-purple" style="font-size:11px;padding:3px 10px;">SEO</span>
+            <span class="tag tag-purple" style="font-size:11px;padding:3px 10px;">構造化</span>
+            <div class="edit-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-actions">
+          <button class="action-btn read">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            読んだ
+          </button>
+          <button class="action-btn later">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14" stroke-linecap="round"/></svg>
+            後で読む
+          </button>
+          <button class="action-btn del">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke-linecap="round"/></svg>
+            削除
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 5: SETTINGS ===== -->
+  <div class="screen-wrap">
+    <div class="screen-label">⑤ 設定画面</div>
+    <div class="phone">
+      <div class="status-bar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg>
+        </div>
+      </div>
+      <div class="screen-settings">
+        <div class="settings-header">
+          <span class="settings-title">設定</span>
+          <div class="theme-toggle">☀️</div>
+        </div>
+
+        <div class="settings-body">
+          <!-- 通知 -->
+          <div class="settings-section">
+            <div class="section-header">
+              <div class="section-icon purple">🔔</div>
+              <span class="section-title">通知設定</span>
+            </div>
+            <div class="settings-row">
+              <div class="row-left">
+                <div class="row-label">週次リマインダー</div>
+              </div>
+              <div class="toggle"></div>
+            </div>
+            <div class="settings-row">
+              <div class="row-left">
+                <div>
+                  <div class="row-label">リマインダーの曜日・時刻</div>
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="row-value">日曜 20:00</span>
+                <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6" stroke-linecap="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SNS -->
+          <div class="settings-section">
+            <div class="section-header">
+              <div class="section-icon blue">🔗</div>
+              <span class="section-title">連携SNS</span>
+            </div>
+            <div class="settings-row">
+              <div class="row-left">
+                <span style="font-weight:800;font-size:16px;">𝕏</span>
+                <div class="row-label">X</div>
+              </div>
+              <div class="connected-badge"><div class="connected-dot"></div>接続済み</div>
+            </div>
+            <div class="settings-row">
+              <div class="row-left">
+                <span style="font-size:16px;">📷</span>
+                <div class="row-label">Instagram</div>
+              </div>
+              <div class="connected-badge"><div class="connected-dot"></div>接続済み</div>
+            </div>
+            <div class="settings-row">
+              <div class="row-left">
+                <span style="font-size:16px;font-weight:800;">𝕋</span>
+                <div class="row-label">Threads</div>
+              </div>
+              <div class="row-right">
+                <span class="disconnected">未接続</span>
+                <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6" stroke-linecap="round"/></svg></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- プラン -->
+          <div class="settings-section">
+            <div class="section-header">
+              <div class="section-icon yellow">👑</div>
+              <span class="section-title">プラン</span>
+            </div>
+            <div class="settings-row">
+              <div class="row-label">現在のプラン</div>
+              <span class="row-value">Free</span>
+            </div>
+            <button class="upgrade-btn">Proにアップグレード ✨</button>
+          </div>
+
+          <!-- その他 -->
+          <div class="settings-section">
+            <div class="section-header">
+              <div class="section-icon teal">⚙️</div>
+              <span class="section-title">その他</span>
+            </div>
+            <div class="settings-row">
+              <div class="row-label">使い方ガイド</div>
+              <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6" stroke-linecap="round"/></svg></div>
+            </div>
+            <div class="settings-row">
+              <div class="row-label">お問い合わせ</div>
+              <div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="9 18 15 12 9 6" stroke-linecap="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bottom-nav">
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ホーム
+          </div>
+          <div class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+            検索
+          </div>
+          <div class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 110 10A5 5 0 0112 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
+            設定
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+  </div>
+</div>
+
+<!-- ══ CHAPTER 2: Additional screens ══ -->
+<div class="chapter" id="additional">
+  <div class="chapter-hd">
+    <div class="chapter-num">②</div>
+    <div>
+      <span class="chapter-title">追加画面</span>
+      <span class="chapter-sub">オンボーディング · 検索 · 空状態 · 削除 · Pro · メール</span>
+    </div>
+  </div>
+  <div id="onboard"></div>
+  <div id="search"></div>
+  <div id="empty"></div>
+  <div id="delete"></div>
+  <div id="pro"></div>
+  <div id="email"></div>
+  <!-- ═══ A: ONBOARDING ═══ -->
+<div class="sub-chapter-hd"><span class="sub-chapter-label">A オンボーディング（3枚スライド）</span></div>
+<div class="screens-row">
+
+  <!-- A-1 -->
+  <div class="screen-wrap">
+    <div class="screen-label">A-1 オンボ 1/3</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="onboard-screen">
+        <div class="ob-skip-row"><span class="ob-skip">スキップ</span></div>
+        <div class="ob-illus">
+          <div class="ob-sparkle" style="top:20px;left:30px;color:#A78BFA;">✦</div>
+          <div class="ob-sparkle" style="top:30px;right:40px;color:#F9A8D4;font-size:18px;">★</div>
+          <div class="ob-sparkle" style="bottom:30px;left:40px;color:#FDE68A;font-size:12px;">◆</div>
+          <div class="ob-sparkle" style="bottom:20px;right:30px;color:#6EE7B7;font-size:10px;">●</div>
+          <div class="ob-circle">
+            <div class="ob-icon-box tl">𝕏</div>
+            <div class="ob-icon-box tr">📷</div>
+            <div class="ob-icon-box center">🔖</div>
+            <div class="ob-icon-box bl" style="font-size:24px;font-weight:900;">𝕋</div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-heading">流れる投稿を、逃さない</div>
+          <div class="ob-body">XやInstagram・Threadsで気になった投稿を、ワンタップで保存できます</div>
+        </div>
+        <div class="ob-dots">
+          <div class="ob-dot active"></div>
+          <div class="ob-dot"></div>
+          <div class="ob-dot"></div>
+        </div>
+        <div class="ob-btn-row">
+          <button class="ob-btn">次へ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A-2 -->
+  <div class="screen-wrap">
+    <div class="screen-label">A-2 オンボ 2/3</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="onboard-screen">
+        <div class="ob-skip-row"><span class="ob-skip">スキップ</span></div>
+        <div class="ob-illus">
+          <div class="ob-sparkle" style="top:16px;left:24px;color:#A78BFA;font-size:16px;">✦</div>
+          <div class="ob-sparkle" style="top:28px;right:36px;color:#F9A8D4;font-size:20px;">★</div>
+          <div class="ob-sparkle" style="bottom:28px;left:36px;color:#FDE68A;font-size:13px;">◆</div>
+          <div class="ob-circle" style="background:linear-gradient(135deg,#FDE9FF,#E9F0FF);">
+            <!-- mini phone illus -->
+            <div style="width:100px;height:130px;background:white;border-radius:14px;box-shadow:0 8px 24px rgba(124,58,237,.2);display:flex;flex-direction:column;overflow:hidden;">
+              <div style="height:10px;background:linear-gradient(135deg,#7C3AED,#EC4899);"></div>
+              <div style="flex:1;padding:6px;">
+                <div style="height:8px;background:#EDE9FE;border-radius:4px;margin-bottom:4px;"></div>
+                <div style="height:6px;background:#F3F4F6;border-radius:4px;width:70%;margin-bottom:8px;"></div>
+                <div style="background:#F8F7FF;border-radius:8px;padding:5px;margin-bottom:4px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;border-radius:50%;background:#000;font-size:7px;color:white;display:flex;align-items:center;justify-content:center;font-weight:900;">𝕏</div>
+                  <div style="flex:1;"><div style="height:5px;background:#E5E7EB;border-radius:3px;margin-bottom:2px;"></div><div style="height:5px;background:#EDE9FE;border-radius:3px;width:50%;"></div></div>
+                </div>
+                <div style="background:#F8F7FF;border-radius:8px;padding:5px;display:flex;gap:4px;align-items:center;">
+                  <div style="width:14px;height:14px;border-radius:50%;background:linear-gradient(45deg,#f09433,#bc1888);font-size:7px;display:flex;align-items:center;justify-content:center;">📷</div>
+                  <div style="flex:1;"><div style="height:5px;background:#E5E7EB;border-radius:3px;margin-bottom:2px;"></div><div style="height:5px;background:#FCE7F3;border-radius:3px;width:60%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-heading">ホーム画面でまとめて閲覧</div>
+          <div class="ob-body">複数のSNSで保存した投稿を、一つのリストで確認・管理できます</div>
+        </div>
+        <div class="ob-dots">
+          <div class="ob-dot"></div>
+          <div class="ob-dot active"></div>
+          <div class="ob-dot"></div>
+        </div>
+        <div class="ob-btn-row">
+          <button class="ob-btn">次へ →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- A-3 -->
+  <div class="screen-wrap">
+    <div class="screen-label">A-3 オンボ 3/3</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="onboard-screen">
+        <div class="ob-skip-row"><span class="ob-skip">スキップ</span></div>
+        <div class="ob-illus">
+          <div class="ob-sparkle" style="top:20px;left:28px;color:#A78BFA;">✦</div>
+          <div class="ob-sparkle" style="top:24px;right:32px;color:#F9A8D4;font-size:18px;">★</div>
+          <div class="ob-circle" style="background:linear-gradient(135deg,#FFF9E6,#E9FFF6);">
+            <div style="text-align:center;">
+              <div style="font-size:48px;margin-bottom:4px;">🤖✨</div>
+              <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;">
+                <span style="background:#EDE9FE;color:#7C3AED;font-size:9px;font-weight:700;border-radius:99px;padding:2px 8px;">AIタグ</span>
+                <span style="background:#FCE7F3;color:#DB2777;font-size:9px;font-weight:700;border-radius:99px;padding:2px 8px;">デザイン</span>
+                <span style="background:#ECFDF5;color:#059669;font-size:9px;font-weight:700;border-radius:99px;padding:2px 8px;">SEO</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ob-text">
+          <div class="ob-heading">AIが自動でタグ付け</div>
+          <div class="ob-body">保存した投稿の内容をAIが解析し、カテゴリタグを自動生成します</div>
+        </div>
+        <div class="ob-dots">
+          <div class="ob-dot"></div>
+          <div class="ob-dot"></div>
+          <div class="ob-dot active"></div>
+        </div>
+        <div class="ob-btn-row">
+          <button class="ob-btn">Tameで読む →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ B: SEARCH ═══ -->
+<div class="sub-chapter-hd"><span class="sub-chapter-label">B 検索画面（2状態）</span></div>
+<div class="screens-row">
+
+  <!-- B-A: before search -->
+  <div class="screen-wrap">
+    <div class="screen-label">B-A 検索前</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="search-screen">
+        <div class="search-header">
+          <div class="search-title">検索</div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+            キーワードで検索
+          </div>
+        </div>
+        <div class="search-body">
+          <div class="search-section-label">最近保存したタグ</div>
+          <div class="tag-cloud">
+            <div class="tag-cloud-item tag-purple">マーケ</div>
+            <div class="tag-cloud-item tag-pink">デザイン</div>
+            <div class="tag-cloud-item tag-purple">SEO</div>
+            <div class="tag-cloud-item tag-green">MVP</div>
+            <div class="tag-cloud-item tag-yellow">キャリア</div>
+          </div>
+          <div class="search-section-label">最近保存した投稿</div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:#000;">𝕏</div>
+            <div class="s-post-body">
+              <div class="s-post-text">AI検索時代におけるSEOは、単なるキーワード対策ではなく、構造化...</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-purple">AIO</span><span class="tag tag-purple">SEO</span></div>
+              <div class="s-post-time">2時間前</div>
+            </div>
+          </div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:linear-gradient(45deg,#f09433,#bc1888);">📷</div>
+            <div class="s-post-body">
+              <div class="s-post-text">余白をしっかり取ったUIは、情報量が少なくてもプロダクトの信頼感を...</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-pink">デザイン</span></div>
+              <div class="s-post-time">昨日</div>
+            </div>
+          </div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:#000;font-weight:900;">𝕋</div>
+            <div class="s-post-body">
+              <div class="s-post-text">小さな課題を解決するPWAは、初期開発コストを抑えながら検証しやすい...</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-green">MVP</span><span class="tag tag-green">PWA</span></div>
+              <div class="s-post-time">3日前</div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" stroke-linecap="round" stroke-linejoin="round"/></svg>ホーム</div>
+          <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>検索</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>設定</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- B-B: search results -->
+  <div class="screen-wrap">
+    <div class="screen-label">B-B 検索結果</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="search-screen">
+        <div class="search-header">
+          <div class="search-title">検索</div>
+          <div class="search-box active">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+            <span style="color:var(--text);font-weight:600;">デザイン</span>
+            <div class="search-clear">✕</div>
+          </div>
+        </div>
+        <div class="search-body">
+          <div class="search-result-count">3件みつかりました</div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:linear-gradient(45deg,#f09433,#bc1888);">📷</div>
+            <div class="s-post-body">
+              <div class="s-post-text">余白をしっかり取ったUIは、情報量が少なくてもプロダクトの信頼感を...</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-pink">デザイン</span></div>
+              <div class="s-post-time">昨日</div>
+            </div>
+          </div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:#000;">𝕏</div>
+            <div class="s-post-body">
+              <div class="s-post-text"><span class="highlight">デザイン</span>システムを整えることで、チームの生産性は驚くほど向上する</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-pink">デザイン</span></div>
+              <div class="s-post-time">2日前</div>
+            </div>
+          </div>
+          <div class="s-post-card">
+            <div class="s-post-icon" style="background:#000;font-weight:900;">𝕋</div>
+            <div class="s-post-body">
+              <div class="s-post-text">ノートアプリの<span class="highlight">デザイン</span>は、シンプルさと検索性のバランスが距離要</div>
+              <div style="display:flex;gap:4px;margin-bottom:4px;"><span class="tag tag-pink">デザイン</span></div>
+              <div class="s-post-time">3日前</div>
+            </div>
+          </div>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" stroke-linecap="round" stroke-linejoin="round"/></svg>ホーム</div>
+          <div class="nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>検索</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>設定</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ C & D: EMPTY + DELETE ═══ -->
+<div class="sub-chapter-hd"><span class="sub-chapter-label">C 空状態 ／ D 削除確認ダイアログ</span></div>
+<div class="screens-row">
+
+  <!-- C: empty -->
+  <div class="screen-wrap">
+    <div class="screen-label">C 空状態（ホーム0件）</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="empty-screen">
+        <div class="empty-header">
+          <span class="empty-logo">Tame</span>
+          <div class="empty-add"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg></div>
+        </div>
+        <span class="empty-unread">未読 0件</span>
+        <div class="empty-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+          保存した投稿を検索
+        </div>
+        <div class="filter-tabs">
+          <div class="ftab active">すべて</div>
+          <div class="ftab off">X</div>
+          <div class="ftab off">Instagram</div>
+          <div class="ftab off">Threads</div>
+          <div class="ftab off">未読</div>
+        </div>
+        <div class="empty-body">
+          <div class="empty-illus">
+            <div class="empty-box-emoji">📦</div>
+            <div class="empty-sparkle" style="top:-6px;left:8px;color:#A78BFA;font-size:16px;">✦</div>
+            <div class="empty-sparkle" style="top:0px;right:6px;color:#F9A8D4;font-size:20px;">★</div>
+            <div class="empty-sparkle" style="bottom:4px;left:4px;color:#FDE68A;font-size:12px;">◆</div>
+            <div class="empty-sparkle" style="bottom:-2px;right:10px;color:#6EE7B7;font-size:10px;">●</div>
+          </div>
+          <div class="empty-heading">まだ保存した投稿がありません</div>
+          <div class="empty-sub">SNSの投稿をシェアボタンからTameに保存してみましょう</div>
+          <button class="empty-cta">保存の仕方を見る</button>
+        </div>
+        <div class="bottom-nav">
+          <div class="nav-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>ホーム</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>検索</div>
+          <div class="nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>設定</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D: delete dialog -->
+  <div class="screen-wrap">
+    <div class="screen-label">D 削除確認ダイアログ</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="dialog-screen">
+        <!-- blurred bg -->
+        <div class="dialog-bg-content">
+          <div style="background:white;border-radius:12px;padding:12px;">
+            <div class="dim-author">
+              <div class="dim-avatar">𝕏</div>
+              <div>
+                <div class="dim-name">Tame Design ✓</div>
+                <div class="dim-handle">@tamedesign_jp · 2026年5月23日 10:30</div>
+              </div>
+            </div>
+            <div class="dim-text">AI検索時代におけるSEOは、単なるキーワード対策ではなく、構造化された情報設計が重要になる。</div>
+          </div>
+          <div style="background:white;border-radius:12px;padding:10px;margin-top:8px;">
+            <div style="font-size:10px;color:#7C3AED;font-weight:700;margin-bottom:4px;">AIタグ</div>
+            <div style="display:flex;gap:4px;">
+              <span class="tag tag-purple">AIO</span>
+              <span class="tag tag-purple">SEO</span>
+              <span class="tag tag-purple">構造化</span>
+            </div>
+          </div>
+          <div class="dim-actions" style="margin-top:8px;">
+            <button class="dim-btn read">✓ 読んだ</button>
+            <button class="dim-btn later">⏰ 後で読む</button>
+            <button class="dim-btn del">🗑 削除</button>
+          </div>
+        </div>
+        <!-- overlay -->
+        <div class="dialog-overlay">
+          <div class="dialog-card">
+            <div class="dialog-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="dialog-heading">この投稿を削除しますか？</div>
+            <div class="dialog-sub">削除すると元に戻せません</div>
+            <button class="dialog-delete-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2" stroke-linecap="round"/></svg>
+              削除する
+            </button>
+            <div class="dialog-cancel">キャンセル</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- E: Pro upgrade -->
+  <div class="screen-wrap">
+    <div class="screen-label">E Proアップグレード</div>
+    <div class="phone">
+      <div class="status-bar"><span>9:41</span><div class="sb-icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6s4-4 11-4 11 4 11 4"/><path d="M5 10s3-3 7-3 7 3 7 3"/><path d="M9 14s1-1 3-1 3 1 3 1"/><circle cx="12" cy="18" r="1" fill="currentColor"/></svg><svg viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="7" width="16" height="10" rx="2"/><path d="M20 11h2v2h-2z"/></svg></div></div>
+      <div class="pro-screen">
+        <div class="pro-header">
+          <div class="pro-back"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="pro-header-title">プランを選ぶ</div>
+        </div>
+        <div class="pro-body">
+          <div class="pro-hero">
+            <div class="pro-emoji">🎉</div>
+            <div class="pro-hero-title">Proで制限なし</div>
+            <div class="pro-hero-sub">もっと保存して、もっと読もう</div>
+          </div>
+
+          <div class="plan-compare">
+            <div class="plan-col">
+              <div class="plan-col-header">
+                <div class="plan-name">Free</div>
+              </div>
+              <div class="plan-row"><span class="plan-label">保存</span><span class="plan-val">月50件まで</span></div>
+              <div class="plan-row"><span class="plan-label">AIタグ</span><span class="plan-val">あり</span></div>
+              <div class="plan-row"><span class="plan-label">検索</span><span class="plan-val">基本のみ</span></div>
+              <div class="plan-row"><span class="plan-label">通知</span><span class="plan-val">なし</span></div>
+              <div class="plan-row"><span class="plan-label">Notion</span><span class="plan-val">なし</span></div>
+            </div>
+            <div class="plan-col highlight">
+              <div class="plan-col-header">
+                <div class="plan-badge">おすすめ</div>
+                <div class="plan-name" style="color:var(--purple);">Pro</div>
+              </div>
+              <div class="plan-row"><span class="plan-label">保存</span><span class="plan-val purple">制限なし</span></div>
+              <div class="plan-row"><span class="plan-label">AIタグ</span><span class="plan-val green">あり</span></div>
+              <div class="plan-row"><span class="plan-label">検索</span><span class="plan-val purple">全文検索</span></div>
+              <div class="plan-row"><span class="plan-label">通知</span><span class="plan-val green">週次リマインド</span></div>
+              <div class="plan-row"><span class="plan-label">Notion</span><span class="plan-val"><span class="coming-soon">Coming Soon</span></span></div>
+            </div>
+          </div>
+
+          <div class="pro-price">
+            <div><span class="price-main">¥ 490</span><span class="price-period"> / 月</span></div>
+            <div class="price-annual">¥4,900 / 年（2ヶ月分お得）</div>
+          </div>
+
+          <button class="pro-upgrade-btn">Proにアップグレード ✨</button>
+          <div class="pro-skip">今はしない</div>
+          <div class="pro-cancel-note">いつでもキャンセル可能</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ F: EMAIL ═══ -->
+<div class="sub-chapter-hd"><span class="sub-chapter-label">F 週次リマインダーメール（HTML）</span></div>
+<div style="display:flex;justify-content:center;">
+  <div class="email-outer">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+      <div class="email-600-label">← 600px →</div>
+      <div class="email-label">F 週次リマインダーメール</div>
+    </div>
+    <div class="email-frame">
+
+      <!-- top bar -->
+      <div class="email-top-bar">
+        <div class="email-logo-wrap">
+          <div class="email-logo-mark">🔖</div>
+          <span class="email-logo-text">Tame</span>
+        </div>
+        <span class="email-width-note">600px</span>
+      </div>
+
+      <!-- hero -->
+      <div class="email-hero">
+        <div style="position:absolute;top:16px;left:48px;font-size:20px;color:#A78BFA;opacity:.6;">✦</div>
+        <div style="position:absolute;top:24px;right:60px;font-size:24px;color:#F9A8D4;opacity:.5;">★</div>
+        <div style="position:absolute;bottom:20px;left:80px;font-size:14px;color:#FDE68A;opacity:.5;">◆</div>
+        <span class="email-envelope">📬</span>
+        <div class="email-greeting">こんにちは！</div>
+        <div class="email-main-heading">今週の未読リスト</div>
+        <div class="email-sub">今週も <strong>12件</strong> の投稿が未読です。<br>まとめて読みませんか？</div>
+      </div>
+
+      <!-- body -->
+      <div class="email-body">
+        <div class="email-section-heading">未読の投稿トップ3</div>
+
+        <div class="email-post-row">
+          <div class="email-post-icon" style="background:#000;">𝕏</div>
+          <div class="email-post-content">
+            <div class="email-post-text">AI検索時代におけるSEOは、単なるキーワード対策ではなく、構造化された情報設計が重要になる。</div>
+            <div class="email-post-meta">
+              <span class="tag tag-purple">AIO</span>
+              <span class="tag tag-purple">SEO</span>
+              <span class="email-post-time">2時間前</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="email-post-row">
+          <div class="email-post-icon" style="background:linear-gradient(45deg,#f09433,#bc1888);">📷</div>
+          <div class="email-post-content">
+            <div class="email-post-text">余白をしっかり取ったUIは、情報量が少なくてもプロダクトの信頼感を高める。</div>
+            <div class="email-post-meta">
+              <span class="tag tag-pink">デザイン</span>
+              <span class="email-post-time">昨日</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="email-post-row">
+          <div class="email-post-icon" style="background:#000;font-weight:900;">𝕋</div>
+          <div class="email-post-content">
+            <div class="email-post-text">小さな課題を解決するPWAは、初期開発コストを抑えながら検証しやすい。</div>
+            <div class="email-post-meta">
+              <span class="tag tag-green">MVP</span>
+              <span class="tag tag-green">PWA</span>
+              <span class="email-post-time">3日前</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="email-cta-wrap">
+          <a class="email-cta-btn" href="#">🔖 Tameで読む →</a>
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="email-footer">
+        <div class="email-footer-links">
+          <a href="#">通知設定を変更する</a>
+          <a href="#">配信停止する</a>
+        </div>
+        <div class="email-footer-copy">© 2026 Tame. All rights reserved.</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+</body>
+</html>
